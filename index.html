@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمونه سایت املاک</title>
+<meta name="description" content="خرید، فروش و رهن و اجاره ملک در اندیشه. آگهی‌های ما در دیوار و شیپور، مشاورین املاک و پشتیبانی.">
+<style>
+:root{
+  --ink:#0F2A2E; --muted:#40585C; --ground:#F4F7F6; --card:#FFFFFF; --line:#DCE6E4;
+  --teal:#0B5C57; --deep:#0B4744; --night:#082F2D; --orange:#F08A3C; --onorange:#1A1208; --soft:#CFE3E0;
+  --font:'Vazirmatn',Tahoma,'Segoe UI',Arial,sans-serif;
+  --display:'Lalezar','Vazirmatn',Tahoma,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--ground);line-height:1.8}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.3}
+h2{font-size:40px}
+h3{margin:0;font-size:18px;line-height:1.6}
+p{margin:0}
+.topbar{background:var(--night);color:#D6E6E3;padding:10px 24px;font-size:14px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+header{background:#fff;border-bottom:1px solid var(--line);padding:0 24px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;min-height:76px}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-family:var(--display);font-size:30px;line-height:1}
+nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+nav a{padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:8px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-orange{background:var(--orange);color:var(--onorange);font-weight:800}
+.btn-line{border:1px solid var(--teal);background:transparent;color:var(--teal);min-height:44px;padding:0 16px;font-size:14px}
+.hero{background:var(--deep);color:#fff;padding:56px 24px 72px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:60px;line-height:1.25}
+.hero p.lead{font-size:18px;line-height:1.9;color:var(--soft);max-width:560px}
+.hero-art{flex:1 1 320px;min-width:0;display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:420px;height:auto}
+.search{margin-top:8px;background:#fff;color:var(--ink);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.field{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{height:48px;border:1px solid #BFD0CD;border-radius:8px;padding:0 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink);width:100%}
+.field textarea{height:auto;padding:12px;resize:vertical}
+.search .btn{height:48px}
+section{padding:72px 24px 0}
+.head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.head p{color:var(--muted);font-size:16px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--teal);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;height:180px;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:12px;right:12px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#fff}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body .meta{color:var(--muted);font-size:14px}
+.card-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.price{font-size:17px;font-weight:800;color:var(--teal)}
+.advisor{padding:24px;align-items:center;text-align:center;gap:12px}
+.avatar{width:84px;height:84px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:36px}
+.advisor .btn{width:100%;margin-top:4px}
+.support{max-width:1200px;margin:0 auto;background:var(--deep);color:#fff;border-radius:16px;padding:40px;display:flex;flex-wrap:wrap;gap:40px}
+.support .info{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.support .info p{color:var(--soft);font-size:16px;line-height:1.9}
+.support ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.support form{flex:1 1 380px;min-width:0;background:#fff;color:var(--ink);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.about{display:flex;flex-wrap:wrap;gap:40px;align-items:stretch;padding-bottom:80px}
+.about .txt{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.about .txt p{color:#2F474B;font-size:16px;line-height:2}
+.addr{display:flex;flex-direction:column;gap:14px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.addr div{display:flex;flex-direction:column;gap:2px}
+.addr span{color:#2F474B;font-size:15px}
+.map{flex:1 1 420px;min-width:0;min-height:340px;border-radius:12px;border:1px solid #BFD0CD;background:#E3ECEA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+footer{background:var(--night);color:var(--soft);padding:32px 24px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.ic{flex:0 0 auto;vertical-align:middle}
+@media (max-width:640px){
+  .hero h1{font-size:40px}
+  h2{font-size:32px}
+  .support{padding:24px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>
+      <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F08A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      ۰۲۱ ـ ۰۰۰۰ ۰۰۰۰ &nbsp;·&nbsp; همه روزه از ۹ صبح تا ۹ شب
+    </span>
+    <span>مشاوره خرید، فروش، رهن و اجاره</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0B5C57"/><path d="M10 22 22 11l12 11v12H10z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/><rect x="19" y="24" width="6" height="10" fill="#F08A3C"/></svg>
+      نام املاک
+    </a>
+    <nav aria-label="منوی اصلی">
+      <a href="#top">خانه</a>
+      <a href="#listings">آگهی‌ها</a>
+      <a href="#advisors">مشاورین</a>
+      <a href="#support">پشتیبانی</a>
+      <a href="#about">آدرس و درباره ما</a>
+    </nav>
+    <a href="#support" class="btn btn-teal">مشاوره رایگان</a>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>خرید، فروش و رهن خانه در اندیشه</h1>
+      <p class="lead">همه آگهی‌های ما در دیوار و شیپور یک‌جا، با مشاورین باتجربه‌ای که تا روز سند کنارتان هستند.</p>
+      <form class="search" onsubmit="return false">
+        <div class="field">
+          <label for="deal">نوع معامله</label>
+          <select id="deal"><option>خرید</option><option>رهن و اجاره</option><option>فروش</option></select>
+        </div>
+        <div class="field">
+          <label for="kind">نوع ملک</label>
+          <select id="kind"><option>آپارتمان</option><option>خانه و ویلا</option><option>زمین</option><option>مغازه و تجاری</option></select>
+        </div>
+        <div class="field" style="flex-basis:160px">
+          <label for="area">محدوده</label>
+          <input id="area" type="text" placeholder="مثلاً فاز ۲ اندیشه">
+        </div>
+        <a href="#listings" class="btn btn-orange">جستجوی ملک</a>
+      </form>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 420 380" role="img" aria-label="تصویر ساختمان‌های مسکونی">
+        <rect x="0" y="330" width="420" height="6" rx="3" fill="#2B7A74"/>
+        <rect x="30" y="150" width="110" height="180" fill="#145F5A"/>
+        <rect x="150" y="60" width="130" height="270" fill="#1F7A73"/>
+        <rect x="290" y="190" width="100" height="140" fill="#145F5A"/>
+        <g fill="#CFE3E0">
+          <rect x="46" y="170" width="22" height="26"/><rect x="82" y="170" width="22" height="26"/>
+          <rect x="46" y="214" width="22" height="26"/><rect x="82" y="214" width="22" height="26"/>
+          <rect x="46" y="258" width="22" height="26"/><rect x="82" y="258" width="22" height="26"/>
+          <rect x="168" y="84" width="24" height="28"/><rect x="204" y="84" width="24" height="28"/><rect x="240" y="84" width="24" height="28"/>
+          <rect x="168" y="130" width="24" height="28"/><rect x="204" y="130" width="24" height="28"/><rect x="240" y="130" width="24" height="28"/>
+          <rect x="168" y="176" width="24" height="28"/><rect x="240" y="176" width="24" height="28"/>
+          <rect x="168" y="222" width="24" height="28"/><rect x="204" y="222" width="24" height="28"/><rect x="240" y="222" width="24" height="28"/>
+          <rect x="306" y="210" width="20" height="24"/><rect x="346" y="210" width="20" height="24"/>
+          <rect x="306" y="252" width="20" height="24"/><rect x="346" y="252" width="20" height="24"/>
+        </g>
+        <rect x="204" y="176" width="24" height="28" fill="#F08A3C"/>
+        <rect x="196" y="282" width="40" height="48" fill="#F08A3C"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="listings">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>آگهی‌های ما در دیوار و شیپور</h2>
+        <p>هر آگهی با یک کلیک شما را به صفحه اصلی خودش در دیوار یا شیپور می‌برد.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="فیلتر آگهی‌ها" id="tabs">
+        <button type="button" class="tab" data-f="all" aria-pressed="true">همه آگهی‌ها</button>
+        <button type="button" class="tab" data-f="divar" aria-pressed="false">دیوار</button>
+        <button type="button" class="tab" data-f="sheypoor" aria-pressed="false">شیپور</button>
+      </div>
+    </div>
+    <div class="grid" id="listGrid"></div>
+  </div>
+</section>
+
+<section id="advisors">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>ارتباط با مشاورین املاک</h2>
+        <p>با مشاور تخصصی هر محدوده و نوع معامله مستقیم صحبت کنید.</p>
+      </div>
+    </div>
+    <div class="grid sm" id="advGrid"></div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="support">
+    <div class="info">
+      <h2>ارتباط با پشتیبانی</h2>
+      <p>سؤال درباره یک آگهی، زمان بازدید یا مراحل قرارداد دارید؟ پیام بگذارید تا در کوتاه‌ترین زمان با شما تماس بگیریم.</p>
+      <ul>
+        <li>تلفن پشتیبانی: ۰۲۱ ـ ۰۰۰۰ ۰۰۰۰</li>
+        <li>واتساپ و تلگرام: ۰۹۱۲ ۰۰۰ ۰۰۰۰</li>
+        <li>پاسخگویی همه روزه ۹ صبح تا ۹ شب</li>
+      </ul>
+    </div>
+    <form onsubmit="return false">
+      <div class="row">
+        <div class="field"><label for="sname">نام و نام خانوادگی</label><input id="sname" type="text"></div>
+        <div class="field"><label for="sphone">شماره تماس</label><input id="sphone" type="tel" dir="ltr" style="text-align:right"></div>
+      </div>
+      <div class="field"><label for="smsg">پیام شما</label><textarea id="smsg" rows="4"></textarea></div>
+      <button type="button" class="btn btn-orange" style="min-height:48px;font-size:16px" id="sendBtn">ارسال پیام</button>
+      <p id="sendNote" role="status" style="color:var(--muted);font-size:14px;min-height:1.5em"></p>
+    </form>
+  </div>
+</section>
+
+<section id="about" style="padding-bottom:0">
+  <div class="wrap about">
+    <div class="txt">
+      <h2>درباره دپارتمان املاک ما</h2>
+      <p>[توضیح کوتاه درباره سابقه دپارتمان، محدوده‌های فعالیت و خدمات: خرید و فروش، رهن و اجاره، مشاوره سرمایه‌گذاری و امور قراردادی.]</p>
+      <p>[یک یا دو جمله درباره تفاوت شما با دیگران، مثلاً نحوه بررسی اسناد یا پیگیری تا روز انتقال سند.]</p>
+      <div class="addr">
+        <div><strong>آدرس</strong><span>[آدرس کامل دفتر، مثلاً اندیشه، فاز ... ، خیابان ... ، پلاک ...]</span></div>
+        <div><strong>ساعت کاری</strong><span>همه روزه از ۹ صبح تا ۹ شب</span></div>
+      </div>
+    </div>
+    <div class="map">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0B5C57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <strong style="font-size:17px">جای نقشه موقعیت دفتر</strong>
+      <span style="color:var(--muted);font-size:14px">در نسخه نهایی، نقشه واقعی اینجا قرار می‌گیرد.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© نام املاک، همه حقوق محفوظ است.</span>
+    <span>این صفحه نمونه اولیه است. نام‌ها، قیمت‌ها و آگهی‌ها نمونه‌اند.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var listings = [
+    {src:'divar', badge:'دیوار', bc:'#9B1C1C', title:'آپارتمان ۸۵ متری، دو خواب، فاز ۲ اندیشه', meta:'طبقه سوم، پارکینگ و انباری، سند تک‌برگ', price:'۳٫۱ میلیارد تومان', tint:'#1F7A73', cta:'مشاهده در دیوار'},
+    {src:'sheypoor', badge:'شیپور', bc:'#0B4A7A', title:'آپارتمان ۱۱۰ متری، سه خواب، نوساز', meta:'طبقه دوم، آسانسور، نزدیک مترو', price:'۴٫۶ میلیارد تومان', tint:'#2B6A8F', cta:'مشاهده در شیپور'},
+    {src:'divar', badge:'دیوار', bc:'#9B1C1C', title:'رهن و اجاره آپارتمان ۷۰ متری', meta:'یک خواب، طبقه اول، پارکینگ', price:'ودیعه ۵۰۰ میلیون، اجاره ماهانه ۱۲ میلیون', tint:'#4A7C59', cta:'مشاهده در دیوار'},
+    {src:'sheypoor', badge:'شیپور', bc:'#0B4A7A', title:'خانه ویلایی ۲۰۰ متر زمین، دو طبقه', meta:'حیاط‌دار، سند منگوله‌دار، کوچه ۸ متری', price:'۹٫۵ میلیارد تومان', tint:'#7A5C2E', cta:'مشاهده در شیپور'},
+    {src:'divar', badge:'دیوار', bc:'#9B1C1C', title:'زمین مسکونی ۳۰۰ متری', meta:'بر اصلی، مناسب ساخت‌وساز', price:'۱۲ میلیارد تومان', tint:'#5C6B3A', cta:'مشاهده در دیوار'},
+    {src:'sheypoor', badge:'شیپور', bc:'#0B4A7A', title:'مغازه ۳۵ متری، خیابان اصلی', meta:'پاسازی، مناسب خرده‌فروشی', price:'۵ میلیارد تومان', tint:'#6B4E7A', cta:'مشاهده در شیپور'}
+  ];
+  var advisors = [
+    {name:'علی رضایی', i:'ع', role:'مشاور خرید و فروش آپارتمان', tint:'#1F7A73'},
+    {name:'مریم احمدی', i:'م', role:'مشاور رهن و اجاره', tint:'#2B6A8F'},
+    {name:'حسین کریمی', i:'ح', role:'مشاور زمین و ویلا', tint:'#7A5C2E'},
+    {name:'سارا محمدی', i:'س', role:'مشاور املاک تجاری', tint:'#6B4E7A'}
+  ];
+
+  var house = '<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M10 36 36 12l26 24v24H10z"/><path d="M30 60V44h12v16"/></svg>';
+
+  function renderListings(f) {
+    var out = '';
+    listings.forEach(function (x) {
+      if (f !== 'all' && x.src !== f) return;
+      out += '<article class="card">' +
+        '<div class="thumb" style="background:' + x.tint + '">' + house +
+        '<span class="badge" style="color:' + x.bc + '">' + x.badge + '</span></div>' +
+        '<div class="card-body"><h3>' + x.title + '</h3><p class="meta">' + x.meta + '</p>' +
+        '<div class="card-foot"><span class="price">' + x.price + '</span>' +
+        '<a href="#listings" class="btn btn-line">' + x.cta + '</a></div></div></article>';
+    });
+    document.getElementById('listGrid').innerHTML = out;
+  }
+
+  var adv = '';
+  advisors.forEach(function (a) {
+    adv += '<article class="card advisor">' +
+      '<div class="avatar" style="background:' + a.tint + '">' + a.i + '</div>' +
+      '<h3>' + a.name + '</h3><p class="meta" style="color:var(--muted);font-size:14px">' + a.role + '</p>' +
+      '<span style="font-weight:500">۰۹۱۲ ۰۰۰ ۰۰۰۰</span>' +
+      '<a href="#support" class="btn btn-teal">تماس با مشاور</a></article>';
+  });
+  document.getElementById('advGrid').innerHTML = adv;
+
+  var tabs = document.querySelectorAll('#tabs .tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) { o.setAttribute('aria-pressed', o === t ? 'true' : 'false'); });
+      renderListings(t.getAttribute('data-f'));
+    });
+  });
+  renderListings('all');
+
+  document.getElementById('sendBtn').addEventListener('click', function () {
+    document.getElementById('sendNote').textContent = 'این فقط نمونه است و پیام ارسال نمی‌شود.';
+  });
+})();
+</script>
+</body>
+</html>
